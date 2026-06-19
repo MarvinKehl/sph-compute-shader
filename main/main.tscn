@@ -1,0 +1,290 @@
+[gd_scene load_steps=17 format=3 uid="uid://cpc7368qbpapu"]
+
+[ext_resource type="Script" uid="uid://cdq3xwn2q4yid" path="res://main/main.gd" id="1_gw70s"]
+[ext_resource type="PackedScene" uid="uid://c4btd7ulpsfdk" path="res://particle/particle.tscn" id="2_fb6o1"]
+[ext_resource type="Shader" uid="uid://08wnhc3miie5" path="res://particle/particle.gdshader" id="3_cr2cl"]
+[ext_resource type="Texture2D" uid="uid://06vepr1rvv2f" path="res://particle/textures/detection_map.png" id="4_nvhs5"]
+[ext_resource type="Texture2D" uid="uid://cy52u3fde42wb" path="res://particle/textures/friend_map.png" id="5_j1ht1"]
+[ext_resource type="Texture2D" uid="uid://b35kh2kbfn3lq" path="res://particle/textures/heading_map.png" id="6_clx16"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kfbq2"]
+shader = ExtResource("3_cr2cl")
+shader_parameter/scale = 0.2
+shader_parameter/color = Color(0, 0, 0, 1)
+shader_parameter/color_mode = 0
+shader_parameter/heading_map = ExtResource("6_clx16")
+shader_parameter/friend_map = ExtResource("5_j1ht1")
+shader_parameter/max_friends = 2485
+shader_parameter/detection_map = ExtResource("4_nvhs5")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sd1yy"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_e231d"]
+material = SubResource("StandardMaterial3D_sd1yy")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b40yd"]
+transparency = 1
+albedo_color = Color(0, 0, 0, 0.392157)
+
+[sub_resource type="QuadMesh" id="QuadMesh_q27bh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dg5cg"]
+transparency = 1
+albedo_color = Color(1, 0, 0, 0.392157)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m1un5"]
+transparency = 1
+albedo_color = Color(0, 1, 0, 0.392157)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hh813"]
+transparency = 1
+albedo_color = Color(0, 0, 1, 0.392157)
+
+[sub_resource type="Gradient" id="Gradient_xpxhr"]
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fw0m6"]
+gradient = SubResource("Gradient_xpxhr")
+
+[node name="main" type="Node3D"]
+script = ExtResource("1_gw70s")
+friend_radius = 4.0
+avoid_radius = 2.378
+min_vel = 4.631
+max_vel = 21.711
+particle_color_mode = 2
+
+[node name="particle" parent="." instance=ExtResource("2_fb6o1")]
+amount = 1
+process_material = SubResource("ShaderMaterial_kfbq2")
+
+[node name="space" type="MeshInstance3D" parent="."]
+transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, 0, 0, 0)
+mesh = SubResource("BoxMesh_e231d")
+
+[node name="grid" type="Node3D" parent="."]
+
+[node name="x" type="Node3D" parent="grid"]
+
+[node name="1" type="MeshInstance3D" parent="grid/x"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="2" type="MeshInstance3D" parent="grid/x"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, 5)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="3" type="MeshInstance3D" parent="grid/x"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, 10)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="4" type="MeshInstance3D" parent="grid/x"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, 15)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="5" type="MeshInstance3D" parent="grid/x"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, -5)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="6" type="MeshInstance3D" parent="grid/x"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, -10)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="7" type="MeshInstance3D" parent="grid/x"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, -15)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="y" type="Node3D" parent="grid"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+
+[node name="1" type="MeshInstance3D" parent="grid/y"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="2" type="MeshInstance3D" parent="grid/y"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, 5)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="3" type="MeshInstance3D" parent="grid/y"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, 10)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="4" type="MeshInstance3D" parent="grid/y"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, 15)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="5" type="MeshInstance3D" parent="grid/y"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, -5)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="6" type="MeshInstance3D" parent="grid/y"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, -10)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="7" type="MeshInstance3D" parent="grid/y"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, -15)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="grid2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+
+[node name="x" type="Node3D" parent="grid2"]
+
+[node name="1" type="MeshInstance3D" parent="grid2/x"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="2" type="MeshInstance3D" parent="grid2/x"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, 5)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="3" type="MeshInstance3D" parent="grid2/x"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, 10)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="4" type="MeshInstance3D" parent="grid2/x"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, 15)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="5" type="MeshInstance3D" parent="grid2/x"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, -5)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="6" type="MeshInstance3D" parent="grid2/x"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, -10)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="7" type="MeshInstance3D" parent="grid2/x"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, -15)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="y" type="Node3D" parent="grid2"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+
+[node name="1" type="MeshInstance3D" parent="grid2/y"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="2" type="MeshInstance3D" parent="grid2/y"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, 5)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="3" type="MeshInstance3D" parent="grid2/y"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, 10)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="4" type="MeshInstance3D" parent="grid2/y"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, 15)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="5" type="MeshInstance3D" parent="grid2/y"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, -5)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="6" type="MeshInstance3D" parent="grid2/y"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, -10)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="7" type="MeshInstance3D" parent="grid2/y"]
+transform = Transform3D(40, 0, 0, 0, -2.18557e-08, 40, 0, -0.5, -1.74846e-06, 0, 0, -15)
+material_override = SubResource("StandardMaterial3D_b40yd")
+mesh = SubResource("QuadMesh_q27bh")
+skeleton = NodePath("../../..")
+
+[node name="x" type="MeshInstance3D" parent="."]
+transform = Transform3D(20, 0, 0, 0, -4.37114e-08, 40, 0, -1, -1.74846e-06, 10, 0, 0)
+material_override = SubResource("StandardMaterial3D_dg5cg")
+mesh = SubResource("QuadMesh_q27bh")
+
+[node name="y" type="MeshInstance3D" parent="."]
+transform = Transform3D(40, 0, 0, 0, 40, 0, 0, 0, 40, 0, 0, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_m1un5")
+mesh = SubResource("QuadMesh_q27bh")
+
+[node name="z" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -8.74228e-07, 40, 0, -20, -1.74846e-06, 0, 0, 10)
+material_override = SubResource("StandardMaterial3D_hh813")
+mesh = SubResource("QuadMesh_q27bh")
+
+[node name="UI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="pos" type="TextureRect" parent="UI/VBoxContainer"]
+texture_filter = 1
+layout_mode = 2
+
+[node name="HSeparator" type="HSeparator" parent="UI/VBoxContainer"]
+visible = false
+layout_mode = 2
+
+[node name="vel" type="TextureRect" parent="UI/VBoxContainer"]
+process_mode = 4
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(250, 250)
+layout_mode = 2
+texture = SubResource("GradientTexture1D_fw0m6")

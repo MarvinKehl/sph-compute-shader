@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://6l8dwaf31weg"
+path="res://.godot/imported/SPH_shared_data.glsl-35c78051ea49369ee8df353f452249ec.res"
+
+[deps]
+
+source_file="res://compute_shaders/SPH/SPH_shared_data.glsl"
+dest_files=["res://.godot/imported/SPH_shared_data.glsl-35c78051ea49369ee8df353f452249ec.res"]
+
+[params]
+

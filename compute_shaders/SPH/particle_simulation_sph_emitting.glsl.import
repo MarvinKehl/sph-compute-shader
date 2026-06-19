@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://bd1ngkg2ji1jd"
+path="res://.godot/imported/particle_simulation_sph_emitting.glsl-630f26e9b00321c84cdb6239615493ab.res"
+
+[deps]
+
+source_file="res://compute_shaders/SPH/particle_simulation_sph_emitting.glsl"
+dest_files=["res://.godot/imported/particle_simulation_sph_emitting.glsl-630f26e9b00321c84cdb6239615493ab.res"]
+
+[params]
+

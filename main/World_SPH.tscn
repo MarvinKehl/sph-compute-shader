@@ -1,0 +1,160 @@
+[gd_scene format=3 uid="uid://vdf2h403gonu"]
+
+[ext_resource type="Script" uid="uid://b8puuqfuno1oq" path="res://main/world.gd" id="1_vy5b1"]
+[ext_resource type="PackedScene" uid="uid://bld1ik3vn1grx" path="res://main/main_sph.tscn" id="2_vy5b1"]
+[ext_resource type="PackedScene" uid="uid://dj7cym7c58di4" path="res://particle/particle_billboard.tscn" id="3_deh1a"]
+[ext_resource type="PackedScene" uid="uid://c4btd7ulpsfdk" path="res://particle/particle.tscn" id="4_rxy5q"]
+[ext_resource type="Shader" uid="uid://08wnhc3miie5" path="res://particle/particle.gdshader" id="5_t82qh"]
+[ext_resource type="Texture2D" uid="uid://06vepr1rvv2f" path="res://particle/textures/detection_map.png" id="6_poquk"]
+[ext_resource type="Texture2D" uid="uid://cy52u3fde42wb" path="res://particle/textures/friend_map.png" id="7_boj3s"]
+[ext_resource type="Texture2D" uid="uid://b35kh2kbfn3lq" path="res://particle/textures/heading_map.png" id="8_8fhd7"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_4gtug"]
+
+[sub_resource type="Sky" id="Sky_3x76m"]
+sky_material = SubResource("ProceduralSkyMaterial_4gtug")
+
+[sub_resource type="Environment" id="Environment_lkkqs"]
+background_mode = 2
+sky = SubResource("Sky_3x76m")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_idfsw"]
+shader = ExtResource("5_t82qh")
+shader_parameter/scale = 0.2
+shader_parameter/color = Color(0, 0, 0, 1)
+shader_parameter/color_mode = 0
+shader_parameter/heading_map = ExtResource("8_8fhd7")
+shader_parameter/friend_map = ExtResource("7_boj3s")
+shader_parameter/max_density = 10.0
+shader_parameter/detection_map = ExtResource("6_poquk")
+shader_parameter/observed_particle = 0
+
+[sub_resource type="Animation" id="Animation_rxy5q"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("main_sph/Node3D:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("main_sph/Node3D:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("main_sph/Node3D:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_deh1a"]
+resource_name = "rotate_camera"
+length = 15.0
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("main_sph/Node3D:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.4166667, 0, 0, 0, 0, -0.4166667, 0, 0, 0, 0, -0.4166667, 0, 0, 0, 0, -0.4166667, 0, 0, 0),
+"times": PackedFloat32Array(0.5, 3, 5.5, 8, 10.5)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("main_sph/Node3D:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, -1.5707964, -0.4166667, 0.2617994, 0, 0, -3.1415927, -0.4166667, 0.2617994, 0, 0, -4.712389, -0.4166667, 0.2617994, 0, 0, -6.2831855, -0.4166667, 0.26179942, 0, 0),
+"times": PackedFloat32Array(0.5, 3, 5.5, 8, 10.5)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("main_sph/Node3D:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(2, 2, 2, 2, 2),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.4166667, 0, 0, 0, 0, -0.4166667, 0, 0, 0, 0, -0.4166667, 0, 0, 0, 0, -0.4166667, 0, 0, 0),
+"times": PackedFloat32Array(0.5, 3, 5.5, 8, 10.5)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_t82qh"]
+_data = {
+&"RESET": SubResource("Animation_rxy5q"),
+&"rotate_camera": SubResource("Animation_deh1a")
+}
+
+[node name="World" type="WorldEnvironment" unique_id=1907441240 node_paths=PackedStringArray("camera_1", "camera_2", "camera_3")]
+environment = SubResource("Environment_lkkqs")
+script = ExtResource("1_vy5b1")
+camera_1 = NodePath("Camera3D")
+camera_2 = NodePath("Camera3D2")
+camera_3 = NodePath("Camera3D3")
+
+[node name="main_sph" parent="." unique_id=605309873 node_paths=PackedStringArray("particle") instance=ExtResource("2_vy5b1")]
+transform = Transform3D(1, -2.98023e-08, 2.98023e-08, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+particle = NodePath("../particle_billboard")
+particle_scale = 1.0
+particle_color_mode = 2
+particle_max_density = 1000.0
+observed_particle = 0
+
+[node name="Node3D" type="Node3D" parent="main_sph" unique_id=785851930]
+
+[node name="CameraROTATE" type="Camera3D" parent="main_sph/Node3D" unique_id=1238196159]
+transform = Transform3D(0.70090926, -0.44886303, 0.5542997, 0, 0.7771459, 0.6293204, -0.71325046, -0.4410965, 0.5447088, 25, 25, 25)
+size = 44.175
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=825621901]
+transform = Transform3D(0.757918, 0.45152, -0.47084, 0, 0.72176, 0.692143, 0.65235, -0.524588, 0.547035, 31, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1085486061]
+transform = Transform3D(0.700909, -0.448863, 0.5543, 0, 0.777146, 0.62932, -0.713251, -0.441096, 0.544709, 30, 30, 30)
+current = true
+size = 44.175
+
+[node name="Camera3D2" type="Camera3D" parent="." unique_id=1609410080]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 40, 0)
+projection = 1
+size = 46.714
+
+[node name="Camera3D3" type="Camera3D" parent="." unique_id=882154083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 56.074997)
+projection = 1
+size = 46.714
+
+[node name="particle_billboard" parent="." unique_id=2012641978 instance=ExtResource("3_deh1a")]
+transform_align_channel_filter = 1
+
+[node name="particle_sphere" parent="." unique_id=552842094 instance=ExtResource("4_rxy5q")]
+amount = 1
+process_material = SubResource("ShaderMaterial_idfsw")
+
+[node name="rot" type="AnimationPlayer" parent="." unique_id=743893074]
+libraries/ = SubResource("AnimationLibrary_t82qh")
+speed_scale = 0.2
+movie_quit_on_finish = true

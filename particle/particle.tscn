@@ -1,0 +1,34 @@
+[gd_scene load_steps=9 format=3 uid="uid://c4btd7ulpsfdk"]
+
+[ext_resource type="Shader" uid="uid://08wnhc3miie5" path="res://particle/particle.gdshader" id="1_pqobt"]
+[ext_resource type="Texture2D" uid="uid://06vepr1rvv2f" path="res://particle/textures/detection_map.png" id="2_maxls"]
+[ext_resource type="Shader" uid="uid://bpirm41nj0qcx" path="res://particle/particle_mesh.gdshader" id="2_qk12a"]
+[ext_resource type="Texture2D" uid="uid://cy52u3fde42wb" path="res://particle/textures/friend_map.png" id="3_mr4c7"]
+[ext_resource type="Texture2D" uid="uid://b35kh2kbfn3lq" path="res://particle/textures/heading_map.png" id="4_xx8wq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ud74t"]
+shader = ExtResource("1_pqobt")
+shader_parameter/scale = 0.5
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/color_mode = 0
+shader_parameter/heading_map = ExtResource("4_xx8wq")
+shader_parameter/friend_map = ExtResource("3_mr4c7")
+shader_parameter/max_density = 10.0
+shader_parameter/detection_map = ExtResource("2_maxls")
+shader_parameter/observed_particle = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_01sf4"]
+render_priority = 0
+shader = ExtResource("2_qk12a")
+
+[sub_resource type="SphereMesh" id="SphereMesh_ti4v6"]
+lightmap_size_hint = Vector2i(17, 9)
+material = SubResource("ShaderMaterial_01sf4")
+radial_segments = 16
+rings = 8
+
+[node name="particle" type="GPUParticles3D"]
+lifetime = 0.01
+draw_order = 3
+process_material = SubResource("ShaderMaterial_ud74t")
+draw_pass_1 = SubResource("SphereMesh_ti4v6")

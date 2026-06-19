@@ -1,0 +1,37 @@
+[gd_scene load_steps=10 format=3 uid="uid://dj7cym7c58di4"]
+
+[ext_resource type="Shader" uid="uid://cujqu6kgp8vwr" path="res://particle/particle_mesh_billboard.gdshader" id="1_inb8h"]
+[ext_resource type="Shader" uid="uid://08wnhc3miie5" path="res://particle/particle.gdshader" id="1_x0gtw"]
+[ext_resource type="Texture2D" uid="uid://06vepr1rvv2f" path="res://particle/textures/detection_map.png" id="2_d7vl5"]
+[ext_resource type="Texture2D" uid="uid://cy52u3fde42wb" path="res://particle/textures/friend_map.png" id="3_kr25h"]
+[ext_resource type="Texture2D" uid="uid://b35kh2kbfn3lq" path="res://particle/textures/heading_map.png" id="4_xrq6c"]
+[ext_resource type="Texture2D" uid="uid://dwone5o7t3chv" path="res://particle/textures/alpha_tex_24_24.png" id="6_d7vl5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d7vl5"]
+shader = ExtResource("1_x0gtw")
+shader_parameter/scale = 1.0
+shader_parameter/color = Color(0, 0, 0, 1)
+shader_parameter/color_mode = 0
+shader_parameter/heading_map = ExtResource("4_xrq6c")
+shader_parameter/friend_map = ExtResource("3_kr25h")
+shader_parameter/max_density = 10.0
+shader_parameter/detection_map = ExtResource("2_d7vl5")
+shader_parameter/observed_particle = 0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x0gtw"]
+render_priority = 0
+shader = ExtResource("1_inb8h")
+shader_parameter/alpha_texture = ExtResource("6_d7vl5")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lpbwn"]
+material = SubResource("ShaderMaterial_x0gtw")
+size = Vector2(1, 1)
+orientation = 2
+
+[node name="particle" type="GPUParticles3D"]
+amount = 1
+lifetime = 0.01
+draw_order = 3
+transform_align = 1
+process_material = SubResource("ShaderMaterial_d7vl5")
+draw_pass_1 = SubResource("PlaneMesh_lpbwn")

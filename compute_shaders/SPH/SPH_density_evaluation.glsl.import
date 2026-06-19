@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://cwdbmuv1ilsqj"
+path="res://.godot/imported/SPH_density_evaluation.glsl-a86adc43f5c38d6e4f7e003b08ab44cf.res"
+
+[deps]
+
+source_file="res://compute_shaders/SPH/SPH_density_evaluation.glsl"
+dest_files=["res://.godot/imported/SPH_density_evaluation.glsl-a86adc43f5c38d6e4f7e003b08ab44cf.res"]
+
+[params]
+
