@@ -1,2 +1,2 @@
-# Comput Shader SPH Implementation in Godot
+# Compute Shader SPH Implementation in Godot
  
